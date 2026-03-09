@@ -1,0 +1,47 @@
+
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${title} + ' | ' + ${site.name}">PrimeSpecAI</title>
+  <meta name="description" th:content="${desc}"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="canonical" th:href="${canonical}"/>
+  <meta property="og:title" th:content="${title} + ' | ' + ${site.name}"/>
+  <meta property="og:description" th:content="${desc}"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" th:content="${canonical}"/>
+  <meta property="og:image" th:content="${site.url != ''} ? ${site.url} + '/favicon.svg' : '/favicon.svg'"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" th:content="${title} + ' | ' + ${site.name}"/>
+  <meta name="twitter:description" th:content="${desc}"/>
+</head>
+<body>
+<header>
+  <nav class="container" style="display:flex;gap:16px;align-items:center">
+    <a href="/" class="brand"><img src="/img/logo.svg" alt="PrimeSpecAI"/><strong th:text="${site.name}">PrimeSpecAI</strong></a>
+    <div style="flex:1"></div>
+    <a href="/products">Products</a>
+    <a href="/services">Services</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<section class="container" th:fragment="section">
+  <h1>Products</h1>
+  <div class="grid">
+    <div class="card"><h3>REST Assured Pro Bundle</h3><p>OpenAPI validation, WireMock contract‑first, SLO/security checks, AI policies.</p><p><a class="btn btn-cta" th:href="${site.gumroadRestAssured}">Buy on Gumroad</a> <a class="btn" href="/rest-assured">Learn more</a></p></div>
+    <div class="card"><h3>Selenium Suite</h3><p>Parallel TestNG, Docker image, CI pipelines, Allure reporting.</p><p><a class="btn btn-cta" th:href="${site.gumroadSelenium}">Buy on Gumroad</a> <a class="btn" href="/selenium">Learn more</a></p></div>
+    <div class="card"><h3>Playwright + TS Starter</h3><p>POM, env configs, HTML/Allure, API+UI examples, CI.</p><p><a class="btn btn-cta" th:href="${site.gumroadPlaywright}">Buy on Gumroad</a> <a class="btn" href="/playwright">Learn more</a></p></div>
+    <div class="card"><h3>LLM Eval + RAG Framework</h3><p>Automatic metrics + judge + RAG retrieval metrics.</p><p><a class="btn btn-cta" th:href="${site.gumroadLlmEval}">Buy on Gumroad</a> <a class="btn" href="/llm-eval">Learn more</a></p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 <span th:text="${site.name}">PrimeSpecAI</span> · Azure blue theme · <span class="small" th:text="${site.tagline}">tagline</span></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+
+spring:
+  thymeleaf:
+    cache: false
+
+# Site defaults for local/dev. Override with env vars or --site.url, --site.brand-email etc.
+site:
+  name: PrimeSpecAI
+  tagline: "Craft reliable AI, one test at a time. From prompts to production — confidently."
+  url: ""        # set to https://primespec.ai when ready
+  brand-email: "vperambu@gmail.com"
+  gumroad-rest-assured: "https://gumroad.com/l/primespecai-rest-assured-pro"
+  gumroad-selenium: "https://gumroad.com/l/primespecai-selenium-suite"
+  gumroad-playwright: "https://gumroad.com/l/primespecai-playwright-starter"
+  gumroad-llm-eval: "https://gumroad.com/l/primespecai-llm-eval"
+
+server:
+  port: 8080
+  # Optional: set a context-path if you want to host under a subpath
+  # servlet:
+  #   context-path: /primespec

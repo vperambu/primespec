@@ -1,0 +1,49 @@
+
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${title} + ' | ' + ${site.name}">PrimeSpecAI</title>
+  <meta name="description" th:content="${desc}"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="canonical" th:href="${canonical}"/>
+  <meta property="og:title" th:content="${title} + ' | ' + ${site.name}"/>
+  <meta property="og:description" th:content="${desc}"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" th:content="${canonical}"/>
+  <meta property="og:image" th:content="${site.url != ''} ? ${site.url} + '/favicon.svg' : '/favicon.svg'"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" th:content="${title} + ' | ' + ${site.name}"/>
+  <meta name="twitter:description" th:content="${desc}"/>
+</head>
+<body>
+<header>
+  <nav class="container" style="display:flex;gap:16px;align-items:center">
+    <a href="/" class="brand"><img src="/img/logo.svg" alt="PrimeSpecAI"/><strong th:text="${site.name}">PrimeSpecAI</strong></a>
+    <div style="flex:1"></div>
+    <a href="/products">Products</a>
+    <a href="/services">Services</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<section class="container" th:fragment="section">
+  <h1>About <span th:text="${site.name}">PrimeSpecAI</span></h1>
+  <p class="small">PrimeSpecAI helps teams make AI features and automation pipelines reliable by default. We combine contract‑first engineering, battle‑tested frameworks, and LLM evaluation to reduce risk and speed up delivery.</p>
+  <h3>What we deliver</h3>
+  <ul>
+    <li>Ready‑to‑run test frameworks (Playwright, Selenium, REST Assured)</li>
+    <li>LLM evaluation & RAG metrics (recall, context precision, faithfulness, attribution)</li>
+    <li>Contract‑first API testing (OpenAPI, WireMock)</li>
+    <li>CI pipelines and Dockerization</li>
+  </ul>
+</section>
+
+<footer>
+  <div class="container">© 2026 <span th:text="${site.name}">PrimeSpecAI</span> · Azure blue theme · <span class="small" th:text="${site.tagline}">tagline</span></div>
+</footer>
+</body>
+</html>
